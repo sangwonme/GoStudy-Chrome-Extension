@@ -57,6 +57,15 @@ async function removeSite(index) {
   render(sites);
 }
 
+async function setAll(enabled) {
+  const sites = (await getSites()).map(s => ({ ...s, enabled }));
+  await chrome.storage.sync.set({ sites });
+  render(sites);
+}
+
+document.getElementById('enable-all').onclick = () => setAll(true);
+document.getElementById('disable-all').onclick = () => setAll(false);
+
 form.onsubmit = async (e) => {
   e.preventDefault();
   const domain = input.value.trim().replace(/^https?:\/\//, '').split('/')[0];

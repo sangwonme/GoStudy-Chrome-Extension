@@ -105,6 +105,21 @@
     transition: background 0.15s ease;
   }
   form button:hover { background: var(--red-dark); }
+
+  .bulk { display: flex; gap: 6px; margin-bottom: 10px; }
+  .bulk button {
+    flex: 1;
+    border: 1.5px solid #f4cac6;
+    background: #fff;
+    color: var(--red);
+    font-weight: 700;
+    font-size: 12px;
+    border-radius: 10px;
+    padding: 6px 0;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+  .bulk button:hover { background: #fff3f2; }
 </style>
 </head>
 <body>
@@ -112,6 +127,10 @@
     <img src="icons/icon48.png" alt="">
     <h1>Go Study!</h1>
   </header>
+  <div class="bulk">
+    <button id="enable-all" type="button">전부 차단</button>
+    <button id="disable-all" type="button">전부 해제</button>
+  </div>
   <ul id="list"></ul>
   <form id="add-form">
     <input id="domain-input" placeholder="example.com" required>
